@@ -32,6 +32,18 @@ Dark room, camera 1-2 cm above the LED, thin white paper as a diffuser:
 | 10-letter word, one run | 13.8 s |
 | Decode time on the ESP32-CAM | about 27 ms per picture |
 
+These are unedited pictures from the ESP32-CAM. Halving the flicker rate doubles the band width:
+
+![Two camera pictures: thin bright bands on the left, bands twice as wide on the right](images/bands_500hz_250hz.png)
+
+*Left: LED at 500 Hz. Right: LED at 250 Hz.*
+
+Different letters make different band patterns. Both of these decode correctly:
+
+![Two camera pictures with different patterns of thick and thin bright bands](images/letters_a_k.png)
+
+*Left: `A`. Right: `K`. Taken with the earlier single-letter packet format, which `tools/decode_light.py` reads.*
+
 `tests/link_sim.cpp` runs the real receiver code against simulated pictures. In 4,500 simulated messages it produced no wrong words; 22 did not arrive within 60 simulated seconds.
 
 ## Known limits
